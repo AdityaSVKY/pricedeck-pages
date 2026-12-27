@@ -3,60 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PriceDeck — Smart Price Tracking &amp; Official Portal</title>
+  <title>PriceDeck — Official Android Portal</title>
   <style>
     :root{
-      --bg:#0d091a;--surface:#16102b;--surface2:#1e163b;--border:#352763;
-      --text:#c6bde3;--muted:#9387ba;--title:#f5f1ff;--accent:#7c5cff;--accent2:#b29dff;--ok:#34d399;
+      --bg:#0d091a;--surface:#16102b;--surface2:#1f173d;--border:#372868;
+      --text:#cbc2e8;--muted:#998dc2;--title:#f6f2ff;--accent:#7c5cff;--accent2:#b5a1ff;--ok:#34d399;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{
       margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);
       background:
-        radial-gradient(900px 520px at 15% -5%,rgba(124,92,255,.34),transparent 60%),
-        radial-gradient(700px 460px at 90% 10%,rgba(178,157,255,.18),transparent 60%),
+        radial-gradient(950px 540px at 15% -5%,rgba(124,92,255,.35),transparent 60%),
+        radial-gradient(750px 480px at 90% 8%,rgba(181,161,255,.18),transparent 60%),
         var(--bg);
       line-height:1.65;
     }
-    .wrap{max-width:1040px;margin:0 auto;padding:20px 18px 64px}
+    .wrap{max-width:1040px;margin:0 auto;padding:18px 16px 64px}
     .nav{
-      position:sticky;top:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-      padding:12px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.08);
-      background:rgba(22,16,43,.82);backdrop-filter:blur(14px);box-shadow:0 12px 35px rgba(0,0,0,.35);
+      position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:12px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.09);
+      background:rgba(22,16,43,.88);backdrop-filter:blur(14px);box-shadow:0 12px 35px rgba(0,0,0,.38);
     }
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--title)}
     .logo{
-      width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;
       background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 20px rgba(124,92,255,.45);
     }
     .nav-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     .nav-links a{
-      text-decoration:none;color:var(--text);font-size:13px;font-weight:600;
-      padding:8px 12px;border-radius:10px;border:1px solid transparent;
+      text-decoration:none;color:var(--text);font-size:13.5px;font-weight:600;
+      padding:9px 13px;border-radius:11px;border:1px solid var(--border);background:rgba(13,9,26,.45);
     }
-    .nav-links a:hover{color:var(--title);border-color:var(--border);background:rgba(255,255,255,.04)}
-    .nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2))!important;color:#fff!important}
+    .nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2))!important;color:#fff!important;border-color:transparent!important}
 
     .hero{
-      margin-top:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;
-      padding:30px 26px;border-radius:26px;border:1px solid var(--border);
-      background:linear-gradient(155deg,rgba(124,92,255,.16),rgba(22,16,43,.92) 48%);
+      margin-top:20px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;
+      padding:28px 24px;border-radius:26px;border:1px solid var(--border);
+      background:linear-gradient(155deg,rgba(124,92,255,.18),rgba(22,16,43,.94) 48%);
       box-shadow:0 26px 70px rgba(0,0,0,.5);
     }
     @media (max-width:820px){.hero{grid-template-columns:1fr;padding:22px 18px}}
     .chip{
       display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
-      font-size:12px;font-weight:700;color:var(--title);
-      background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.45);
+      font-size:12.5px;font-weight:700;color:var(--title);
+      background:rgba(124,92,255,.2);border:1px solid rgba(124,92,255,.45);
     }
     .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
-    h1{
-      margin:14px 0 12px;color:var(--title);font-size:clamp(30px,4.5vw,46px);
-      line-height:1.1;letter-spacing:-.025em;
-    }
+    h1{margin:14px 0 12px;color:var(--title);font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.025em}
     .grad{background:linear-gradient(90deg,#fff,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .hero p{margin:0 0 22px;font-size:15px;color:var(--text)}
+    .hero p{margin:0 0 20px;font-size:15px}
     .btns{display:flex;gap:10px;flex-wrap:wrap}
     .btn{
       display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -65,44 +61,35 @@
     .btn-main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 25px rgba(124,92,255,.35)}
     .btn-alt{background:var(--surface2);color:var(--title);border:1px solid var(--border)}
 
-    .phone{
-      border-radius:28px;padding:16px;background:#090613;border:1px solid #483682;
-      box-shadow:0 20px 50px rgba(0,0,0,.55);
-    }
-    .phone-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:12px;padding:0 4px}
-    .mock-card{
-      background:linear-gradient(160deg,#271c4d,#16102b);border:1px solid var(--border);
-      border-radius:18px;padding:14px;margin-bottom:10px;
-    }
+    .phone{border-radius:26px;padding:16px;background:#090613;border:1px solid #4a3788;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+    .phone-top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:12px;padding:0 4px}
+    .mock-card{background:linear-gradient(160deg,#281d52,#16102b);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:10px}
     .mock-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
     .price{font-size:22px;font-weight:800;color:#fff}
-    .tag{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(52,211,153,.15);color:var(--ok);font-weight:700}
-    .mock-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
-    .mock-bar>i{display:block;width:74%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.16);color:var(--ok);font-weight:700}
+    .mock-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.09);margin-top:10px;overflow:hidden}
+    .mock-bar>i{display:block;width:76%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
 
-    .sec-title{margin:34px 0 14px;color:var(--title);font-size:20px;letter-spacing:-.01em}
+    .sec-title{margin:34px 0 14px;color:var(--title);font-size:21px;letter-spacing:-.01em}
     .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-    .card{
-      background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;
-      transition:transform .18s ease,border-color .18s ease;
-    }
-    .card:hover{transform:translateY(-2px);border-color:var(--accent2)}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px}
     .card h3{margin:0 0 6px;color:var(--title);font-size:16px}
-    .card p{margin:0;font-size:13.5px;color:var(--text)}
+    .card p,.card li{font-size:14px;color:var(--text)}
+    .card ul{margin:8px 0 0;padding-left:18px}
+
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .step{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+    .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(124,92,255,.22);color:var(--title);font-weight:800;font-size:13px;margin-bottom:10px}
 
     .endpoint{
       display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
       padding:14px 16px;border-radius:15px;background:var(--surface);border:1px solid var(--border);margin-bottom:10px;
     }
     .endpoint code{color:var(--title);font-size:13px;word-break:break-all}
-    .copy-btn{
-      padding:7px 12px;border-radius:9px;border:1px solid var(--border);
-      background:var(--surface2);color:var(--accent2);font-weight:700;font-size:12px;cursor:pointer;
-    }
-    details{
-      background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:14px 18px;margin-bottom:10px;
-    }
-    summary{cursor:pointer;color:var(--title);font-weight:700;font-size:14px}
+    .copy-btn{padding:8px 13px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--accent2);font-weight:700;font-size:12.5px;cursor:pointer}
+
+    details{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:14px 18px;margin-bottom:10px}
+    summary{cursor:pointer;color:var(--title);font-weight:700;font-size:14.5px}
     details p{margin:10px 0 0;font-size:13.5px}
 
     .toast{
@@ -111,7 +98,8 @@
       pointer-events:none;transition:all .22s ease;box-shadow:0 12px 30px rgba(0,0,0,.4);
     }
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    footer{margin-top:38px;text-align:center;color:var(--muted);font-size:12.5px}
+    footer{margin-top:38px;text-align:center;color:var(--muted);font-size:13px}
+    footer a{color:var(--accent2);text-decoration:none;margin:0 6px}
   </style>
 </head>
 <body>
@@ -120,23 +108,23 @@
       <a class="brand" href="./index.html">
         <span class="logo">P</span>
         <span>
-          <strong style="display:block;font-size:15px;line-height:1.1">PriceDeck</strong>
-          <small style="color:var(--muted);font-size:11px">com.pricedeck.app</small>
+          <strong style="display:block;font-size:16px;line-height:1.1">PriceDeck</strong>
+          <small style="color:var(--muted);font-size:11.5px">com.pricedeck.app</small>
         </span>
       </a>
       <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#endpoints">Endpoints</a>
+        <a href="#install">Install</a>
+        <a href="#endpoints">Links</a>
         <a href="./privacy-policy.html">Privacy</a>
-        <a class="nav-cta" href="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">Get v1.0.0</a>
+        <a class="nav-cta" href="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">v1.0.0</a>
       </nav>
     </header>
 
     <section class="hero">
       <div>
-        <span class="chip"><span class="dot"></span>v1.0.0 Signed Release Live</span>
-        <h1>Track smart prices with <span class="grad">zero clutter.</span></h1>
-        <p>PriceDeck brings clean tracking, transparent AdMob disclosures, and verified release distribution together in one dark-mode Android experience.</p>
+        <span class="chip"><span class="dot"></span>v1.0.0 Signed Android APK</span>
+        <h1>Track prices cleanly with <span class="grad">zero clutter.</span></h1>
+        <p>Official release hub for <strong>PriceDeck</strong>. Download the signed APK, review transparent privacy disclosures, and check AdMob verification endpoints.</p>
         <div class="btns">
           <a class="btn btn-main" href="https://github.com/AdityaSVKY/PriceDeck/releases/download/v1.0.0/PriceDeck-v1.0.0-release.apk">Download APK</a>
           <a class="btn btn-alt" href="./privacy-policy.html">Privacy Policy</a>
@@ -145,41 +133,72 @@
       </div>
 
       <aside class="phone" aria-label="App Preview">
-        <div class="phone-top"><span>9:41</span><span>PriceDeck UI</span><span>5G</span></div>
+        <div class="phone-top"><span>9:41</span><span>PriceDeck</span><span>5G</span></div>
         <div class="mock-card">
           <div class="mock-row">
-            <span style="font-size:12px;color:var(--muted)">Tracked Watchlist</span>
+            <span style="font-size:12px;color:var(--muted)">Price Watchlist</span>
             <span class="tag">-14% Drop</span>
           </div>
           <div class="mock-row" style="margin-top:8px">
             <span class="price">&#8377;24,990</span>
-            <span style="font-size:12px;color:var(--accent2)">Alert Active</span>
+            <span style="font-size:12px;color:var(--accent2)">Alert Ready</span>
           </div>
           <div class="mock-bar"><i></i></div>
         </div>
         <div class="mock-card" style="margin-bottom:0">
           <div class="mock-row">
-            <span style="font-size:12px;color:var(--title);font-weight:700">AdMob &amp; Compliance</span>
-            <span style="font-size:11px;color:var(--ok)">Verified</span>
+            <span style="font-size:12px;color:var(--title);font-weight:700">Compliance Status</span>
+            <span style="font-size:11.5px;color:var(--ok)">Active</span>
           </div>
-          <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">Source repo kept private; public compliance hosted on GitHub Pages.</p>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">No private keys or internal credentials exposed on this portal.</p>
         </div>
       </aside>
     </section>
 
-    <h2 class="sec-title" id="features">Why PriceDeck</h2>
+    <h2 class="sec-title" id="install">How to Install</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3 style="margin:0 0 6px;color:var(--title);font-size:15.5px">Download Release APK</h3>
+        <p style="margin:0;font-size:13.5px">Get <code>PriceDeck-v1.0.0-release.apk</code> from the official release link above.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3 style="margin:0 0 6px;color:var(--title);font-size:15.5px">Allow Browser Install</h3>
+        <p style="margin:0;font-size:13.5px">Enable install permission for your browser if Android prompts on first sideload.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3 style="margin:0 0 6px;color:var(--title);font-size:15.5px">Launch &amp; Verify</h3>
+        <p style="margin:0;font-size:13.5px">Open PriceDeck and check the Privacy Policy link anytime inside your compliance notes.</p>
+      </div>
+    </div>
+
+    <h2 class="sec-title">Release Notes (v1.0.0)</h2>
     <div class="grid-3">
       <div class="card">
-        <h3>Instant Price Clarity</h3>
-        <p>Focused cards and clear comparisons without bloated menus or distracting popups.</p>
+        <h3>Core Experience</h3>
+        <ul>
+          <li>Clean dark-mode interface</li>
+          <li>Watchlist &amp; alert layout</li>
+          <li>Fast startup on Android</li>
+        </ul>
       </div>
       <div class="card">
-        <h3>Rewarded &amp; Display Ads</h3>
-        <p>Integrated with Google AdMob (Banner, Interstitial, and Rewarded) with clean disclosures.</p>
+        <h3>Ad Integration</h3>
+        <ul>
+          <li>Google AdMob SDK support</li>
+          <li>Banner, Interstitial &amp; Rewarded</li>
+          <li>Plain-text <code>app-ads.txt</code> hosted</li>
+        </ul>
       </div>
       <div class="card">
-        <h3>Isolated Security</h3>
-        <p>Signing keys stay backed up privately while release artifacts and policy pages remain public.</p>
+        <h3>Privacy Boundary</h3>
+        <ul>
+          <li>Dedicated policy page</li>
+          <li>Isolated public pages repo</li>
+          <li>Zero secret keys in web files</li>
+        </ul>
       </div>
     </div>
 
@@ -197,22 +216,27 @@
       <button class="copy-btn" data-copy="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">Copy</button>
     </div>
 
-    <h2 class="sec-title">Quick FAQ</h2>
+    <h2 class="sec-title">FAQ</h2>
     <details>
-      <summary>How do I verify AdMob app-ads.txt?</summary>
-      <p>Open the <code>app-ads.txt</code> endpoint above and confirm your publisher ID line is served in plain text.</p>
+      <summary>Is app-ads.txt modified by the theme?</summary>
+      <p>No. <code>app-ads.txt</code> remains plain text so ad crawlers can read it properly.</p>
     </details>
     <details>
-      <summary>Where can I report issues or request support?</summary>
-      <p>Email <code>aditya4444singh@gmail.com</code> with your Android version and build (<code>v1.0.0</code>).</p>
+      <summary>Are personal accounts or tokens stored here?</summary>
+      <p>No. Only public release links and compliance text are published here.</p>
     </details>
 
     <footer>
-      PriceDeck &middot; Package <code>com.pricedeck.app</code> &middot; Support: aditya4444singh@gmail.com
+      <div>PriceDeck &middot; <code>com.pricedeck.app</code></div>
+      <div style="margin-top:6px">
+        <a href="./privacy-policy.html">Privacy Policy</a> &middot;
+        <a href="./app-ads.txt">app-ads.txt</a> &middot;
+        <a href="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">Release v1.0.0</a>
+      </div>
     </footer>
   </div>
 
-  <div class="toast" id="toast">Copied to clipboard</div>
+  <div class="toast" id="toast">Copied</div>
   <script>
     const toast = document.getElementById('toast');
     document.querySelectorAll('.copy-btn').forEach(btn => {
@@ -220,7 +244,7 @@
         try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) {}
         toast.classList.add('show');
         clearTimeout(window.__t);
-        window.__t = setTimeout(() => toast.classList.remove('show'), 1600);
+        window.__t = setTimeout(() => toast.classList.remove('show'), 1500);
       });
     });
   </script>
