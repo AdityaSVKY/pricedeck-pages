@@ -5,25 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PriceDeck — Official Pages</title>
   <style>
-    body{margin:0;font-family:system-ui,sans-serif;background:#141024;color:#A99FC4;display:grid;place-items:center;min-height:100vh;padding:20px}
-    .card{max-width:480px;width:100%;background:#19132B;border:1px solid #2E254D;border-radius:18px;padding:28px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-    h1{margin:0 0 8px;color:#C7B8FF;font-size:24px}
-    p{margin:0 0 20px;line-height:1.6;font-size:14px}
-    .btns{display:flex;flex-wrap:wrap;gap:12px}
-    a{text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px}
-    .primary{background:#7C5CFF;color:#fff}
-    .ghost{border:1px solid #2E254D;color:#C7B8FF}
+    :root{--bg:#120d22;--card:#1a1330;--border:#312654;--text:#b6acd4;--title:#dcd2ff;--accent:#7c5cff;--accent2:#9b82ff}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#281b4d 0%,var(--bg) 62%);color:var(--text)}
+    .card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.35);color:var(--title);font-size:12px;font-weight:600}
+    h1{margin:14px 0 8px;color:var(--title);font-size:28px;letter-spacing:-.02em}
+    p{margin:0 0 20px;line-height:1.65;font-size:14px}
+    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+    .meta div{background:rgba(18,13,34,.65);border:1px solid var(--border);border-radius:14px;padding:12px}
+    .meta span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+    .meta strong{display:block;margin-top:4px;color:var(--title);font-size:13px;word-break:break-word}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 14px;border-radius:12px;font-weight:600;font-size:14px}
+    .primary{grid-column:1/-1;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .ghost{background:rgba(18,13,34,.55);border:1px solid var(--border);color:var(--title)}
+    .foot{margin-top:18px;font-size:12px;opacity:.8;text-align:center}
   </style>
 </head>
 <body>
-  <div class="card">
+  <main class="card">
+    <span class="badge">v1.0.0 &middot; Android Release</span>
     <h1>PriceDeck</h1>
-    <p>Official compliance and download links for <strong>com.pricedeck.app</strong>.</p>
-    <div class="btns">
-      <a class="primary" href="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">Download v1.0.0</a>
-      <a class="ghost" href="./privacy-policy.html">Privacy Policy</a>
-      <a class="ghost" href="./app-ads.txt">app-ads.txt</a>
+    <p>Official download, privacy compliance, and ad verification portal for PriceDeck.</p>
+    <div class="meta">
+      <div><span>Package</span><strong>com.pricedeck.app</strong></div>
+      <div><span>Support</span><strong>aditya4444singh@gmail.com</strong></div>
     </div>
-  </div>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">Download APK (v1.0.0)</a>
+      <a class="btn ghost" href="./privacy-policy.html">Privacy Policy</a>
+      <a class="btn ghost" href="./app-ads.txt">app-ads.txt</a>
+    </div>
+    <div class="foot">Hosted on GitHub Pages &middot; Main repository remains private</div>
+  </main>
 </body>
 </html>
