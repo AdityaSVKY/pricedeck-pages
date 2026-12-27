@@ -3,41 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PriceDeck — Official Pages</title>
+  <title>PriceDeck — Official App Portal</title>
   <style>
-    :root{--bg:#120d22;--card:#1a1330;--border:#312654;--text:#b6acd4;--title:#dcd2ff;--accent:#7c5cff;--accent2:#9b82ff}
+    :root{
+      --bg:#110c21;--bg2:#191230;--card:#1d1538;--border:#34275c;
+      --text:#beb4dc;--muted:#8f84b3;--title:#ece6ff;--accent:#7c5cff;--accent2:#a48cff;
+    }
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#281b4d 0%,var(--bg) 62%);color:var(--text)}
-    .card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.35);color:var(--title);font-size:12px;font-weight:600}
-    h1{margin:14px 0 8px;color:var(--title);font-size:28px;letter-spacing:-.02em}
-    p{margin:0 0 20px;line-height:1.65;font-size:14px}
-    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
-    .meta div{background:rgba(18,13,34,.65);border:1px solid var(--border);border-radius:14px;padding:12px}
-    .meta span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
-    .meta strong{display:block;margin-top:4px;color:var(--title);font-size:13px;word-break:break-word}
-    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 14px;border-radius:12px;font-weight:600;font-size:14px}
-    .primary{grid-column:1/-1;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
-    .ghost{background:rgba(18,13,34,.55);border:1px solid var(--border);color:var(--title)}
-    .foot{margin-top:18px;font-size:12px;opacity:.8;text-align:center}
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background:radial-gradient(circle at 50% -10%,#332166 0%,var(--bg) 55%);
+      color:var(--text);line-height:1.6;
+    }
+    .container{max-width:920px;margin:0 auto;padding:24px 18px 48px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border:1px solid var(--border);border-radius:18px;
+      background:rgba(29,21,56,.75);backdrop-filter:blur(10px);margin-bottom:26px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:18px;
+    }
+    .brand strong{display:block;color:var(--title);font-size:16px}
+    .brand small{color:var(--muted);font-size:12px}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav a{
+      text-decoration:none;color:var(--title);font-size:13px;font-weight:600;
+      padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(17,12,33,.5);
+    }
+    .hero{
+      border:1px solid var(--border);border-radius:24px;padding:30px 24px;
+      background:linear-gradient(160deg,rgba(124,92,255,.18),rgba(29,21,56,.92) 45%);
+      box-shadow:0 24px 60px rgba(0,0,0,.45);margin-bottom:22px;
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+      background:rgba(124,92,255,.2);border:1px solid rgba(124,92,255,.45);
+      color:var(--title);font-size:12px;font-weight:600;
+    }
+    h1{margin:14px 0 10px;color:var(--title);font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.02em}
+    .hero p{margin:0 0 22px;max-width:640px;font-size:15px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+      padding:13px 18px;border-radius:13px;font-weight:700;font-size:14px;
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .btn-sec{background:rgba(17,12,33,.65);border:1px solid var(--border);color:var(--title)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:22px}
+    .box{
+      background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;
+    }
+    .box h2{margin:0 0 8px;color:var(--title);font-size:16px}
+    .box p{margin:0;font-size:13.5px;color:var(--text)}
+    .specs{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:22px;
+    }
+    .spec{
+      background:rgba(17,12,33,.7);border:1px solid var(--border);border-radius:15px;padding:14px 16px;
+    }
+    .spec span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+    .spec strong{display:block;margin-top:4px;color:var(--title);font-size:14px;word-break:break-word}
+    .links-list{display:grid;gap:10px}
+    .link-item{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+      padding:13px 16px;border-radius:14px;background:rgba(17,12,33,.65);border:1px solid var(--border);
+      text-decoration:none;color:var(--title);font-size:13.5px;
+    }
+    .link-item span{color:var(--accent2);font-weight:600}
+    footer{
+      margin-top:26px;text-align:center;color:var(--muted);font-size:12.5px;
+      padding-top:16px;border-top:1px solid rgba(52,39,92,.55);
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">v1.0.0 &middot; Android Release</span>
-    <h1>PriceDeck</h1>
-    <p>Official download, privacy compliance, and ad verification portal for PriceDeck.</p>
-    <div class="meta">
-      <div><span>Package</span><strong>com.pricedeck.app</strong></div>
-      <div><span>Support</span><strong>aditya4444singh@gmail.com</strong></div>
-    </div>
-    <div class="actions">
-      <a class="btn primary" href="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">Download APK (v1.0.0)</a>
-      <a class="btn ghost" href="./privacy-policy.html">Privacy Policy</a>
-      <a class="btn ghost" href="./app-ads.txt">app-ads.txt</a>
-    </div>
-    <div class="foot">Hosted on GitHub Pages &middot; Main repository remains private</div>
-  </main>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <strong>PriceDeck</strong>
+          <small>Official Distribution &amp; Compliance</small>
+        </div>
+      </div>
+      <nav>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./app-ads.txt">app-ads.txt</a>
+        <a href="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">Release v1.0.0</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">v1.0.0 &middot; Signed Android APK</span>
+      <h1>Track prices, manage your profile, and verify compliance in one place.</h1>
+      <p>Official portal for <strong>PriceDeck</strong>. Access the signed release build, review data disclosures, and verify AdMob <code>app-ads.txt</code> configuration.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/AdityaSVKY/PriceDeck/releases/download/v1.0.0/PriceDeck-v1.0.0-release.apk">Download APK (v1.0.0)</a>
+        <a class="btn btn-sec" href="./privacy-policy.html">Read Privacy Policy</a>
+        <a class="btn btn-sec" href="./app-ads.txt">View app-ads.txt</a>
+      </div>
+    </section>
+
+    <section class="specs">
+      <div class="spec"><span>Package Name</span><strong>com.pricedeck.app</strong></div>
+      <div class="spec"><span>Version</span><strong>1.0.0 (Release)</strong></div>
+      <div class="spec"><span>Ad Network</span><strong>Google AdMob</strong></div>
+      <div class="spec"><span>Support Email</span><strong>aditya4444singh@gmail.com</strong></div>
+    </section>
+
+    <section class="grid">
+      <div class="box">
+        <h2>Price &amp; Utility Focus</h2>
+        <p>Built for fast price checks, clean navigation, and profile-linked utility workflows on Android.</p>
+      </div>
+      <div class="box">
+        <h2>Rewards &amp; Ad Formats</h2>
+        <p>Supports Banner, Interstitial, and Rewarded ad placements integrated with Google AdMob SDK.</p>
+      </div>
+      <div class="box">
+        <h2>Security &amp; Repo Isolation</h2>
+        <p>Source code and signing backups remain separate from this public GitHub Pages compliance portal.</p>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Verification Endpoints</h2>
+      <div class="links-list">
+        <a class="link-item" href="./privacy-policy.html">
+          <code>/pricedeck-pages/privacy-policy.html</code>
+          <span>Open &rarr;</span>
+        </a>
+        <a class="link-item" href="./app-ads.txt">
+          <code>/pricedeck-pages/app-ads.txt</code>
+          <span>Verify &rarr;</span>
+        </a>
+        <a class="link-item" href="https://github.com/AdityaSVKY/PriceDeck/releases/tag/v1.0.0">
+          <span>GitHub Release Tag v1.0.0</span>
+          <span>Download &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      PriceDeck &middot; Contact: aditya4444singh@gmail.com &middot; Hosted on GitHub Pages
+    </footer>
+  </div>
 </body>
 </html>
