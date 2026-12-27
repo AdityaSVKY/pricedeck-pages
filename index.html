@@ -10,44 +10,248 @@
       --text:#cbc2e8;--muted:#998dc2;--title:#f6f2ff;--accent:#7c5cff;--accent2:#b5a1ff;--ok:#34d399;
     }
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.65}
-    .wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:18px;border:1px solid var(--border);background:var(--surface)}
-    .brand{color:var(--title);text-decoration:none;font-weight:800;font-size:16px}
-    .nav a{color:var(--text);text-decoration:none;font-size:13.5px;font-weight:600;margin-left:8px}
-    .hero{margin-top:20px;padding:28px 24px;border-radius:24px;border:1px solid var(--border);background:linear-gradient(155deg,rgba(124,92,255,.2),var(--surface) 55%)}
-    h1{margin:10px 0;color:var(--title);font-size:clamp(28px,5vw,44px);line-height:1.12}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);
+      background:
+        radial-gradient(950px 540px at 15% -5%,rgba(124,92,255,.36),transparent 60%),
+        radial-gradient(750px 480px at 90% 8%,rgba(181,161,255,.20),transparent 60%),
+        var(--bg);
+      line-height:1.65;overflow-x:hidden;
+    }
+    .wrap{max-width:1040px;margin:0 auto;padding:18px 16px 64px}
+    .nav{
+      position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:12px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.09);
+      background:rgba(22,16,43,.88);backdrop-filter:blur(14px);
+    }
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--title)}
+    .logo{
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+    }
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .nav-links a{
+      text-decoration:none;color:var(--text);font-size:13.5px;font-weight:600;
+      padding:9px 13px;border-radius:11px;border:1px solid var(--border);background:rgba(13,9,26,.45);
+    }
+    .nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2))!important;color:#fff!important;border-color:transparent!important}
+    .hero{
+      margin-top:20px;display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:center;
+      padding:28px 24px;border-radius:26px;border:1px solid var(--border);
+      background:linear-gradient(155deg,rgba(124,92,255,.22),rgba(22,16,43,.96) 52%);
+    }
+    @media (max-width:840px){.hero{grid-template-columns:1fr;padding:22px 18px}}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+      font-size:12.5px;font-weight:700;color:var(--title);
+      background:rgba(124,92,255,.22);border:1px solid rgba(124,92,255,.48);
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+    h1{margin:14px 0 12px;color:var(--title);font-size:clamp(30px,5vw,46px);line-height:1.12}
     .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .btn{display:inline-flex;padding:13px 18px;border-radius:13px;font-weight:700;text-decoration:none}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;
+      border-radius:13px;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer;
+    }
     .btn-main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
     .btn-alt{background:var(--surface2);color:var(--title);border:1px solid var(--border)}
-    .card{margin-top:18px;padding:20px;border-radius:20px;border:1px solid var(--border);background:var(--surface)}
-    code{color:var(--title)}
+    .phone{
+      border-radius:24px;border:1px solid var(--border);background:#120d24;padding:16px;
+      box-shadow:0 20px 50px rgba(0,0,0,.45);
+    }
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+    .tab{
+      padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
+      color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;
+    }
+    .tab.active{background:rgba(124,92,255,.25);color:var(--title);border-color:var(--accent)}
+    .mock-box{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
+    .price{font-size:28px;font-weight:800;color:var(--title)}
+    .badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11.5px;background:rgba(52,211,153,.16);color:var(--ok);font-weight:700}
+    .strip{
+      margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:14px 18px;border-radius:16px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;
+    }
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+    @media (max-width:840px){.grid3{grid-template-columns:1fr}}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;margin-top:16px}
+    .grid3 .card{margin-top:0}
+    .card h2,.card h3{margin:0 0 8px;color:var(--title)}
+    .step-num{
+      width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+      background:rgba(124,92,255,.25);color:var(--title);font-weight:800;font-size:13px;margin-bottom:10px;
+    }
+    .endpoint-row{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      padding:12px 14px;border-radius:14px;background:#120d24;border:1px solid var(--border);margin-top:10px;
+    }
+    .copy-btn{
+      padding:8px 12px;border-radius:10px;border:1px solid var(--border);
+      background:var(--surface2);color:var(--title);font-weight:700;font-size:12.5px;cursor:pointer;
+    }
+    details{
+      margin-top:10px;padding:14px 16px;border-radius:14px;background:#120d24;border:1px solid var(--border);
+    }
+    summary{cursor:pointer;font-weight:700;color:var(--title)}
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+    footer a{color:var(--accent2);text-decoration:none;margin:0 6px}
+    code{color:var(--title);word-break:break-all}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="nav">
-      <a class="brand" href="./index.html">PriceDeck · com.pricedeck.app</a>
-      <div>
-        <a href="./privacy-policy.html">Privacy Policy</a>
-        <a href="./app-ads.txt">app-ads.txt</a>
-      </div>
+      <a class="brand" href="./index.html">
+        <span class="logo">P</span>
+        <span>
+          <strong style="display:block;font-size:16px;line-height:1.1">PriceDeck</strong>
+          <small style="color:var(--muted);font-size:11.5px">com.pricedeck.app</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#install">Install</a>
+        <a href="#endpoints">Links</a>
+        <a href="https://adityasvky.github.io/pricedeck-pages/privacy-policy.html">Privacy</a>
+        <a class="nav-cta" href="https://adityasvky.github.io/pricedeck-pages/app-ads.txt">app-ads.txt</a>
+      </nav>
     </header>
+
     <section class="hero">
-      <div style="color:var(--ok);font-weight:700;font-size:13px">v1.0.0 Signed APK Available</div>
-      <h1>Track prices cleanly with zero clutter.</h1>
-      <p>Source code and signing keys remain strictly private. Download the official signed APK below.</p>
-      <div class="btns">
-        <a class="btn btn-main" href="https://github.com/AdityaSVKY/pricedeck-releases/releases/download/v1.0.0/PriceDeck-v1.0.0-release.apk">Download APK (v1.0.0)</a>
-        <a class="btn btn-alt" href="./privacy-policy.html">Privacy Policy</a>
-        <a class="btn btn-alt" href="./app-ads.txt">app-ads.txt</a>
+      <div>
+        <span class="chip"><span class="dot"></span>v1.0.0 Signed Android APK</span>
+        <h1>Track prices cleanly with zero clutter.</h1>
+        <p>Official release hub for <strong>PriceDeck</strong>. Download the signed APK, test the live preview, and verify AdMob compliance endpoints. Source code and signing keys remain strictly private.</p>
+        <div class="btns">
+          <a class="btn btn-main" href="https://github.com/AdityaSVKY/pricedeck-releases/releases/download/v1.0.0/PriceDeck-v1.0.0-release.apk">Download APK</a>
+          <a class="btn btn-alt" href="https://adityasvky.github.io/pricedeck-pages/privacy-policy.html">Privacy Policy</a>
+          <a class="btn btn-alt" href="https://adityasvky.github.io/pricedeck-pages/app-ads.txt">app-ads.txt</a>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="tabs">
+          <button class="tab active" onclick="setTab(0,this)">Watchlist</button>
+          <button class="tab" onclick="setTab(1,this)">Alerts</button>
+          <button class="tab" onclick="setTab(2,this)">Compliance</button>
+        </div>
+        <div class="mock-box" id="mockContent">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="color:var(--title)">Price Watchlist</strong>
+            <span class="badge">Live Ready</span>
+          </div>
+          <div class="price" style="margin-top:8px">&#8377;24,990</div>
+          <div style="font-size:13px;color:var(--muted)">Tracked cleanly with zero private repo exposure.</div>
+        </div>
       </div>
     </section>
-    <section class="card">
-      <h2 style="margin:0 0 8px;color:var(--title)">Verification</h2>
-      <p style="margin:0;font-size:14px">SHA-256: <code>819cd375c8c83c7c4c241f62ef5824c7742b92b5f0efaf60f551ec177500fb3d</code><br>Support: <code>aditya4444singh@gmail.com</code></p>
+
+    <div class="strip">
+      <span>1. Track Item &rarr; 2. Compare Drops &rarr; 3. Stay Informed</span>
+      <span style="color:var(--ok);font-weight:700">Interactive preview &middot; v1.0.0</span>
+    </div>
+
+    <section class="card" id="install">
+      <h2>How to Install</h2>
+      <div class="grid3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Download Release APK</h3>
+          <p style="margin:0;font-size:13.5px">Download <code>PriceDeck-v1.0.0-release.apk</code> from the official public release button above.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Allow Browser Install</h3>
+          <p style="margin:0;font-size:13.5px">Enable install permission for your browser if Android prompts on first sideload.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Launch &amp; Verify</h3>
+          <p style="margin:0;font-size:13.5px">Open PriceDeck and verify the Privacy Policy and <code>app-ads.txt</code> links anytime.</p>
+        </div>
+      </div>
     </section>
+
+    <section class="card">
+      <h2>Release Notes (v1.0.0)</h2>
+      <div class="grid3">
+        <div class="card">
+          <h3>Core Experience</h3>
+          <p style="margin:0;font-size:13.5px">&bull; Clean dark-mode interface<br>&bull; Watchlist &amp; alert layout<br>&bull; Fast startup on Android</p>
+        </div>
+        <div class="card">
+          <h3>Ad Integration</h3>
+          <p style="margin:0;font-size:13.5px">&bull; Google AdMob SDK support<br>&bull; Banner, Interstitial &amp; Rewarded<br>&bull; Plain-text <code>app-ads.txt</code> hosted</p>
+        </div>
+        <div class="card">
+          <h3>Privacy Boundary</h3>
+          <p style="margin:0;font-size:13.5px">&bull; Dedicated policy page<br>&bull; Isolated public pages &amp; APK repo<br>&bull; Zero secret keys in web files</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="endpoints">
+      <h2>Official Endpoints</h2>
+      <div class="endpoint-row">
+        <code>https://github.com/AdityaSVKY/pricedeck-releases/releases/download/v1.0.0/PriceDeck-v1.0.0-release.apk</code>
+        <button class="copy-btn" onclick="copyText('https://github.com/AdityaSVKY/pricedeck-releases/releases/download/v1.0.0/PriceDeck-v1.0.0-release.apk',this)">Copy</button>
+      </div>
+      <div class="endpoint-row">
+        <code>https://adityasvky.github.io/pricedeck-pages/privacy-policy.html</code>
+        <button class="copy-btn" onclick="copyText('https://adityasvky.github.io/pricedeck-pages/privacy-policy.html',this)">Copy</button>
+      </div>
+      <div class="endpoint-row">
+        <code>https://adityasvky.github.io/pricedeck-pages/app-ads.txt</code>
+        <button class="copy-btn" onclick="copyText('https://adityasvky.github.io/pricedeck-pages/app-ads.txt',this)">Copy</button>
+      </div>
+      <div class="endpoint-row">
+        <code>https://github.com/AdityaSVKY/pricedeck-releases/releases/tag/v1.0.0</code>
+        <button class="copy-btn" onclick="copyText('https://github.com/AdityaSVKY/pricedeck-releases/releases/tag/v1.0.0',this)">Copy</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Is app-ads.txt modified by the theme?</summary>
+        <p style="margin:8px 0 0;font-size:13.5px">No. <code>app-ads.txt</code> is served as plain text for AdMob crawlers.</p>
+      </details>
+      <details>
+        <summary>Are source code, keystores, or tokens exposed here?</summary>
+        <p style="margin:8px 0 0;font-size:13.5px">No. Source code and signing assets remain in the private repository and offline backups.</p>
+      </details>
+    </section>
+
+    <footer>
+      <div>PriceDeck &middot; <code>com.pricedeck.app</code></div>
+      <div style="margin-top:6px">
+        <a href="https://adityasvky.github.io/pricedeck-pages/privacy-policy.html">Privacy Policy</a> &middot;
+        <a href="https://adityasvky.github.io/pricedeck-pages/app-ads.txt">app-ads.txt</a> &middot;
+        <a href="https://github.com/AdityaSVKY/pricedeck-releases/releases/tag/v1.0.0">Release v1.0.0</a>
+      </div>
+    </footer>
   </div>
+
+  <script>
+    const views=[
+      ['Price Watchlist','Live Ready','&#8377;24,990','Tracked cleanly with zero private repo exposure.'],
+      ['Drop Alerts','Instant','&#8377;21,499','Threshold alerts ready for PriceDeck v1.0.0.'],
+      ['Compliance','Verified','pub-4200398472784114','Plain-text app-ads.txt & Privacy Policy active.']
+    ];
+    function setTab(i,el){
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      el.classList.add('active');
+      const [t,b,v,d]=views[i];
+      document.getElementById('mockContent').innerHTML=
+        '<div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--title)">'+t+'</strong><span class="badge">'+b+'</span></div>'+
+        '<div class="price" style="margin-top:8px">'+v+'</div>'+
+        '<div style="font-size:13px;color:var(--muted)">'+d+'</div>';
+    }
+    function copyText(txt,btn){
+      navigator.clipboard?.writeText(txt);
+      const old=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>btn.textContent=old,1200);
+    }
+  </script>
 </body>
 </html>
